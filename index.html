@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+                background: #f7f7f7;
+                padding: 24px;
+            }
+            .title-wrap {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 16px;
+                margin-bottom: 24px;
+            }
+            .main-title {
+                font-size: 28px;
+                font-weight: bold;
+                color: #ff6fae;
+                margin: 0;
+                white-space: nowrap;
+            }
+
+            .kitty {
+                width: 48px;
+                height: auto;
+            }
+            .container {
+                max-width: 720px;
+                margin: 0 auto;
+                background: #ffffff;
+                padding: 24px;
+                border-radius: 8px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            }
+
+            h1 {
+                margin-bottom: 20px;
+            }
+
+            label {
+                display: block;
+                margin-top: 16px;
+                font-weight: 600;
+            }
+
+            input[type='text'],
+            textarea {
+                width: 100%;
+                margin-top: 8px;
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            input[type='file'] {
+                margin-top: 8px;
+            }
+
+            button {
+                margin-top: 20px;
+                width: 100%;
+                padding: 12px;
+                font-size: 16px;
+                font-weight: 600;
+                background: #2563eb;
+                color: #fff;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+            }
+
+            button:disabled {
+                background: #9ca3af;
+                cursor: not-allowed;
+            }
+
+            .result {
+                margin-top: 32px;
+                white-space: pre-wrap;
+            }
+
+            .title {
+                font-size: 20px;
+                font-weight: 700;
+                margin-bottom: 12px;
+            }
+
+            .hashtags {
+                margin-top: 16px;
+                color: #2563eb;
+                font-weight: 500;
+            }
+            .pink-btn:hover {
+                background-color: #ff5fa3;
+                transform: translateY(-2px);
+                box-shadow: 0 8px 16px rgba(255, 95, 163, 0.45);
+            }
+
+            .pink-btn:disabled {
+                background-color: #ffc1db;
+                cursor: not-allowed;
+                transform: none;
+                box-shadow: none;
+            }
+
+            .kitty-btn {
+                width: 42px;
+                height: auto;
+            }
+            .button-wrap {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 14px;
+                margin: 20px 0 30px;
+            }
+
+            .pink-btn {
+                background-color: #ff7eb6;
+                color: #fff;
+                border: none;
+                border-radius: 999px;
+                padding: 14px 28px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+                box-shadow: 0 6px 12px rgba(255, 126, 182, 0.35);
+                transition: all 0.2s ease;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="title-wrap">
+                <img src="images/키티1.webp" alt="키티 왼쪽" class="kitty left" />
+
+                <h1 class="main-title">헬로키티 블로그 생성기</h1>
+
+                <img src="images/키티2.webp" alt="키티 오른쪽" class="kitty right" />
+            </div>
+
+            <label>타겟 키워드</label>
+            <input type="text" id="keyword" placeholder="예: 홍대 맛집" />
+
+            <label>사진 업로드 (최대 10장)</label>
+            <input type="file" id="photos" accept="image/*" multiple />
+
+            <div class="button-wrap">
+                <img src="images/키티1.webp" alt="키티 왼쪽" class="kitty-btn left" />
+
+                <button id="generateBtn" class="pink-btn">블로그 생성하기</button>
+
+                <img src="images/키티2.webp" alt="키티 오른쪽" class="kitty-btn right" />
+            </div>
+
+            <div class="result" id="result" style="display: none">
+                <div class="title" id="resultTitle"></div>
+                <div id="resultContent"></div>
+                <div class="hashtags" id="resultHashtags"></div>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
